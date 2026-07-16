@@ -101,7 +101,6 @@
   /* CARD */
   .card { background: var(--white); border-radius: var(--r); border: 1px solid var(--gray-200); box-shadow: 0 1px 4px rgba(0,0,0,0.06); display: flex; flex-direction: column; overflow: visible; }
   .card-ps { flex: 3; min-width: 0; }
-  #abc-p2m .ms-display { min-height: 108px; }
   .card-sampa { flex: 2; min-width: 0; }
   .card-sampa td { text-align: center; padding: 6px 8px; }
   .card-sampa td > div { display: flex; justify-content: center; }
@@ -264,17 +263,17 @@
             <tr class="line-a">
               <td class="line-cell"><div class="line-badge">A</div></td>
               <td><div id="a-checkin"></div></td>
-              <td rowspan="3" style="vertical-align:middle;background:#fff;padding:6px 8px;">
-                <div id="abc-p2m"></div>
-              </td>
+              <td><div id="a-p2m"></div></td>
             </tr>
             <tr class="line-b">
               <td class="line-cell"><div class="line-badge">B</div></td>
               <td><div id="b-checkin"></div></td>
+              <td><div id="b-p2m"></div></td>
             </tr>
             <tr class="line-c">
               <td class="line-cell"><div class="line-badge">C</div></td>
               <td><div id="c-checkin"></div></td>
+              <td><div id="c-p2m"></div></td>
             </tr>
             <tr class="line-d">
               <td class="line-cell"><div class="line-badge">D</div></td>
@@ -367,9 +366,10 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const SK = 'ps-escala-v5';
+const SK = 'ps-escala-v6';
 const SLOTS = [
-  'a-checkin','b-checkin','c-checkin','abc-p2m',
+  'a-checkin','b-checkin','c-checkin',
+  'a-p2m','b-p2m','c-p2m',
   'd-checkin','d-p2m',
   'bloc-main',
   'sampa-nt-1','sampa-nt-2','sampa-tt-1','sampa-tt-2','sampa-tt-3',
