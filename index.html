@@ -28,6 +28,8 @@
     --line-c: #E67E22;
     --line-d: #8E44AD;
     --line-bloc: #7F8C8D;
+    --line-inbound: #16A085;
+    --line-outbound: #C0392B;
 
     --r: 10px;
   }
@@ -101,9 +103,13 @@
   /* CARD */
   .card { background: var(--white); border-radius: var(--r); border: 1px solid var(--gray-200); box-shadow: 0 1px 4px rgba(0,0,0,0.06); display: flex; flex-direction: column; overflow: visible; }
   .card-ps { flex: 3; min-width: 0; }
-  .inbound-cell .ms-display { min-height: 88px; }
-  .outbound-cell .ms-display { min-height: 62px; }
-  .card-sampa { flex: 2; min-width: 0; }
+  .line-inbound .line-badge { background: var(--line-inbound); font-size: 10px; font-weight: 800; letter-spacing: 1px; }
+  .line-outbound .line-badge { background: var(--line-outbound); font-size: 10px; font-weight: 800; letter-spacing: 1px; }
+  .line-inbound td:not(.line-cell) { background: var(--gray-50); }
+  .line-outbound td:not(.line-cell) { background: var(--gray-50); }
+  #ps-inbound .ms-display { min-height: 88px; }
+  #ps-outbound .ms-display { min-height: 62px; }
+.card-sampa { flex: 2; min-width: 0; }
   .card-sampa td { text-align: center; padding: 6px 8px; }
   .card-sampa td > div { display: flex; justify-content: center; }
   .card-sampa .ms { width: 90%; }
@@ -241,8 +247,6 @@
               <th></th>
               <th>Check-In</th>
               <th>P2M</th>
-              <th>Inbound</th>
-              <th>Outbound</th>
             </tr>
           </thead>
           <tbody>
@@ -250,35 +254,33 @@
               <td class="line-cell"><div class="line-badge">A</div></td>
               <td><div id="a-checkin"></div></td>
               <td><div id="a-p2m"></div></td>
-              <td class="inbound-cell"><div id="a-inbound"></div></td>
-              <td class="outbound-cell"><div id="a-outbound"></div></td>
             </tr>
             <tr class="line-b">
               <td class="line-cell"><div class="line-badge">B</div></td>
               <td><div id="b-checkin"></div></td>
               <td><div id="b-p2m"></div></td>
-              <td class="inbound-cell"><div id="b-inbound"></div></td>
-              <td class="outbound-cell"><div id="b-outbound"></div></td>
             </tr>
             <tr class="line-c">
               <td class="line-cell"><div class="line-badge">C</div></td>
               <td><div id="c-checkin"></div></td>
               <td><div id="c-p2m"></div></td>
-              <td class="inbound-cell"><div id="c-inbound"></div></td>
-              <td class="outbound-cell"><div id="c-outbound"></div></td>
             </tr>
             <tr class="line-d">
               <td class="line-cell"><div class="line-badge">D</div></td>
               <td><div id="d-checkin"></div></td>
               <td><div id="d-p2m"></div></td>
-              <td class="inbound-cell"><div id="d-inbound"></div></td>
-              <td class="outbound-cell"><div id="d-outbound"></div></td>
             </tr>
             <tr class="line-bloc">
               <td class="line-cell"><div class="line-badge">BLOCADO</div></td>
               <td colspan="2"><div id="bloc-main"></div></td>
-              <td class="inbound-cell"><div id="bloc-inbound"></div></td>
-              <td class="outbound-cell"><div id="bloc-outbound"></div></td>
+            </tr>
+            <tr class="line-inbound">
+              <td class="line-cell"><div class="line-badge">INBOUND</div></td>
+              <td colspan="2"><div id="ps-inbound"></div></td>
+            </tr>
+            <tr class="line-outbound">
+              <td class="line-cell"><div class="line-badge">OUTBOUND</div></td>
+              <td colspan="2"><div id="ps-outbound"></div></td>
             </tr>
           </tbody>
         </table>
@@ -366,14 +368,13 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const SK = 'ps-escala-v9';
+const SK = 'ps-escala-v10';
 const SLOTS = [
   'a-checkin','b-checkin','c-checkin',
   'a-p2m','b-p2m','c-p2m',
-  'a-inbound','b-inbound','c-inbound',
-  'a-outbound','b-outbound','c-outbound',
-  'd-checkin','d-p2m','d-inbound','d-outbound',
-  'bloc-main','bloc-inbound','bloc-outbound',
+  'd-checkin','d-p2m',
+  'bloc-main',
+  'ps-inbound','ps-outbound',
   'sampa-nt-1','sampa-nt-2','sampa-tt-1','sampa-tt-2','sampa-tt-3',
   'sampa-inbound-1','sampa-inbound-2','sampa-inbound-3',
   'sampa-outbound-1','sampa-outbound-2'
