@@ -101,7 +101,9 @@
   /* CARD */
   .card { background: var(--white); border-radius: var(--r); border: 1px solid var(--gray-200); box-shadow: 0 1px 4px rgba(0,0,0,0.06); display: flex; flex-direction: column; overflow: visible; }
   .card-ps { flex: 3; min-width: 0; }
-.card-sampa { flex: 2; min-width: 0; }
+  .inbound-cell .ms-display { min-height: 88px; }
+  .outbound-cell .ms-display { min-height: 62px; }
+  .card-sampa { flex: 2; min-width: 0; }
   .card-sampa td { text-align: center; padding: 6px 8px; }
   .card-sampa td > div { display: flex; justify-content: center; }
   .card-sampa .ms { width: 90%; }
@@ -227,24 +229,6 @@
       </div>
     </div>
 
-    <!-- PS SUPORTE -->
-    <div class="card" style="flex-shrink:0;">
-      <div class="sec-head h-sampa" style="justify-content:center;">
-        <div class="ico" style="background:rgba(255,230,0,0.15);">🔄</div>
-        PS Suporte — Atuação por Demanda em Todas as Áreas
-      </div>
-      <div style="display:flex;gap:10px;padding:10px 14px;">
-        <div style="flex:1;display:flex;flex-direction:column;gap:4px;">
-          <div style="font-size:10px;font-weight:800;letter-spacing:0.7px;text-transform:uppercase;color:var(--blue-deep);">Suporte 1</div>
-          <div id="suporte-1"></div>
-        </div>
-        <div style="flex:1;display:flex;flex-direction:column;gap:4px;">
-          <div style="font-size:10px;font-weight:800;letter-spacing:0.7px;text-transform:uppercase;color:var(--blue-deep);">Suporte 2</div>
-          <div id="suporte-2"></div>
-        </div>
-      </div>
-    </div>
-
     <!-- SECTIONS -->
     <div class="sections-row">
 
@@ -257,6 +241,8 @@
               <th></th>
               <th>Check-In</th>
               <th>P2M</th>
+              <th>Inbound</th>
+              <th>Outbound</th>
             </tr>
           </thead>
           <tbody>
@@ -264,25 +250,35 @@
               <td class="line-cell"><div class="line-badge">A</div></td>
               <td><div id="a-checkin"></div></td>
               <td><div id="a-p2m"></div></td>
+              <td class="inbound-cell"><div id="a-inbound"></div></td>
+              <td class="outbound-cell"><div id="a-outbound"></div></td>
             </tr>
             <tr class="line-b">
               <td class="line-cell"><div class="line-badge">B</div></td>
               <td><div id="b-checkin"></div></td>
               <td><div id="b-p2m"></div></td>
+              <td class="inbound-cell"><div id="b-inbound"></div></td>
+              <td class="outbound-cell"><div id="b-outbound"></div></td>
             </tr>
             <tr class="line-c">
               <td class="line-cell"><div class="line-badge">C</div></td>
               <td><div id="c-checkin"></div></td>
               <td><div id="c-p2m"></div></td>
+              <td class="inbound-cell"><div id="c-inbound"></div></td>
+              <td class="outbound-cell"><div id="c-outbound"></div></td>
             </tr>
             <tr class="line-d">
               <td class="line-cell"><div class="line-badge">D</div></td>
               <td><div id="d-checkin"></div></td>
               <td><div id="d-p2m"></div></td>
+              <td class="inbound-cell"><div id="d-inbound"></div></td>
+              <td class="outbound-cell"><div id="d-outbound"></div></td>
             </tr>
             <tr class="line-bloc">
               <td class="line-cell"><div class="line-badge">BLOCADO</div></td>
               <td colspan="2"><div id="bloc-main"></div></td>
+              <td class="inbound-cell"><div id="bloc-inbound"></div></td>
+              <td class="outbound-cell"><div id="bloc-outbound"></div></td>
             </tr>
           </tbody>
         </table>
@@ -299,12 +295,16 @@
               <tr>
                 <th style="text-align:center;">NT</th>
                 <th style="text-align:center;">TT</th>
+                <th style="text-align:center;">Inbound</th>
+                <th style="text-align:center;">Outbound</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td style="text-align:center;width:50%;"><div id="sampa-nt-1" style="margin-bottom:4px;"></div><div id="sampa-nt-2"></div></td>
-                <td style="text-align:center;width:50%;"><div id="sampa-tt-1" style="margin-bottom:4px;"></div><div id="sampa-tt-2" style="margin-bottom:4px;"></div><div id="sampa-tt-3"></div></td>
+                <td style="text-align:center;width:25%;"><div id="sampa-nt-1" style="margin-bottom:4px;"></div><div id="sampa-nt-2"></div></td>
+                <td style="text-align:center;width:25%;"><div id="sampa-tt-1" style="margin-bottom:4px;"></div><div id="sampa-tt-2" style="margin-bottom:4px;"></div><div id="sampa-tt-3"></div></td>
+                <td style="text-align:center;width:25%;"><div id="sampa-inbound-1" style="margin-bottom:4px;"></div><div id="sampa-inbound-2" style="margin-bottom:4px;"></div><div id="sampa-inbound-3"></div></td>
+                <td style="text-align:center;width:25%;"><div id="sampa-outbound-1" style="margin-bottom:4px;"></div><div id="sampa-outbound-2"></div></td>
               </tr>
             </tbody>
           </table>
@@ -366,14 +366,17 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const SK = 'ps-escala-v6';
+const SK = 'ps-escala-v9';
 const SLOTS = [
   'a-checkin','b-checkin','c-checkin',
   'a-p2m','b-p2m','c-p2m',
-  'd-checkin','d-p2m',
-  'bloc-main',
+  'a-inbound','b-inbound','c-inbound',
+  'a-outbound','b-outbound','c-outbound',
+  'd-checkin','d-p2m','d-inbound','d-outbound',
+  'bloc-main','bloc-inbound','bloc-outbound',
   'sampa-nt-1','sampa-nt-2','sampa-tt-1','sampa-tt-2','sampa-tt-3',
-  'suporte-1','suporte-2'
+  'sampa-inbound-1','sampa-inbound-2','sampa-inbound-3',
+  'sampa-outbound-1','sampa-outbound-2'
 ];
 const DEF_TEAM = ['Ana Julia Silva','Diana Araujo','Diogo Domingues','Flavio Paiva','Gabrieli Marques','Isaac Yoyo','Izabela Santos','Liliane Conceicao','Lucas Souza','Magno Lima','Marcos Silva','Mikael Santos','Nathan Jesus','Oseas Oliveira','Pamela Almeida','Rafaella Silva','Vanessa Oliveira','Victoria Borges'];
 let state = { team:[...DEF_TEAM], assignments:{}, obs:[], periodStart:'', periodEnd:'' };
