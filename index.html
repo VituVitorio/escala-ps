@@ -101,6 +101,11 @@
   /* CARD */
   .card { background: var(--white); border-radius: var(--r); border: 1px solid var(--gray-200); box-shadow: 0 1px 4px rgba(0,0,0,0.06); display: flex; flex-direction: column; overflow: visible; }
   .card-ps { flex: 3; min-width: 0; }
+  .card-logistica { flex: 2; min-width: 0; }
+  .card-logistica td { text-align: center; padding: 6px 8px; vertical-align: top; }
+  .card-logistica td > div { display: flex; justify-content: center; }
+  .card-logistica .ms { width: 90%; }
+  .log-sublabel { font-size: 10px; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase; color: var(--blue-deep); margin: 5px 0 3px; justify-content: center !important; }
   .card-sampa { flex: 2; min-width: 0; }
   .card-sampa td { text-align: center; padding: 6px 8px; }
   .card-sampa td > div { display: flex; justify-content: center; }
@@ -288,6 +293,35 @@
         </table>
       </div>
 
+      <!-- LOGÍSTICA -->
+      <div class="card card-logistica">
+        <div class="sec-head h-sampa" style="justify-content:center;"><div class="ico">🚚</div>Logística &nbsp;|&nbsp; Inbound e Outbound</div>
+        <table>
+          <thead>
+            <tr>
+              <th style="text-align:center;">Inbound</th>
+              <th style="text-align:center;">Outbound</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="width:50%;">
+                <div class="log-sublabel">1P</div>
+                <div id="logistica-inbound-1p" style="margin-bottom:4px;"></div>
+                <div class="log-sublabel">3P</div>
+                <div id="logistica-inbound-3p"></div>
+              </td>
+              <td style="width:50%;">
+                <div class="log-sublabel">1P</div>
+                <div id="logistica-outbound-1p" style="margin-bottom:4px;"></div>
+                <div class="log-sublabel">3P</div>
+                <div id="logistica-outbound-3p"></div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
       <!-- RIGHT COLUMN: SAMPA + OBS -->
       <div style="flex:2;min-width:0;display:flex;flex-direction:column;gap:8px;align-self:stretch;">
 
@@ -366,12 +400,14 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const SK = 'ps-escala-v6';
+const SK = 'ps-escala-v7';
 const SLOTS = [
   'a-checkin','b-checkin','c-checkin',
   'a-p2m','b-p2m','c-p2m',
   'd-checkin','d-p2m',
   'bloc-main',
+  'logistica-inbound-1p','logistica-inbound-3p',
+  'logistica-outbound-1p','logistica-outbound-3p',
   'sampa-nt-1','sampa-nt-2','sampa-tt-1','sampa-tt-2','sampa-tt-3',
   'suporte-1','suporte-2'
 ];
